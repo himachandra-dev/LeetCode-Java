@@ -81,3 +81,19 @@ For the example above the method returns `true` because the value `1` appears mo
 
 ## Java Solution File
 `HashSet.java`
+
+---
+
+## Approach: Sort the array and then scan for adjacent equal elements.
+
+**Java file:** `Sorting.java`
+
+### Explanation
+The solution sorts the input array in‑place and then checks each pair of consecutive elements for equality. If any pair matches, a duplicate exists; otherwise the array contains all distinct values.
+
+### Complexity Analysis
+- **Time Complexity:** O(n log n)
+- **Space Complexity:** O(1) additional (in‑place)
+
+### Key Concepts
+In‑place array sorting, linear traversal, duplicate detection, time‑space trade‑off.
