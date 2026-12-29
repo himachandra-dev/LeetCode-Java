@@ -97,3 +97,19 @@ The solution sorts the input array in‑place and then checks each pair of conse
 
 ### Key Concepts
 In‑place array sorting, linear traversal, duplicate detection, time‑space trade‑off.
+
+---
+
+## Approach 1: Iterate through the array while storing each encountered value in a TreeSet. The TreeSet.add() method returns false when the element is already present, which indicates a duplicate. Return true immediately when a duplicate is found; otherwise return false after processing all elements.
+
+**Java file:** `TreeSet.java`
+
+### Explanation
+The solution uses a TreeSet (a self‑balancing binary search tree) to keep track of numbers that have already been seen. Adding an element to a TreeSet takes O(log n) time; therefore scanning the whole array costs O(n log n). The set stores at most n distinct elements, giving O(n) auxiliary space.
+
+### Complexity Analysis
+- **Time Complexity:** O(n log n)
+- **Space Complexity:** O(n)
+
+### Key Concepts
+Set data structure, TreeSet implementation, add() return value semantics, early exit pattern, time‑space trade‑off between TreeSet (O(log n)) and HashSet (O(1) average).
