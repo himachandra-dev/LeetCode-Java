@@ -84,3 +84,63 @@ For the input `[3,2,3]` the method returns `3`, which is the element appearing m
 
 ## Java Solution File
 `BruteForce.java`
+
+---
+
+## Boyer–Moore Majority Vote
+
+**Java File:** `BoyerMoore.java`
+
+### Approach Explanation
+
+The solution implements the Boyer–Moore Majority Vote algorithm, a greedy linear‑time method that maintains a candidate element and a counter. When the counter drops to zero, the current element becomes the new candidate. Because a majority element (> n/2 occurrences) is guaranteed, the final candidate is the answer.
+
+### Algorithm Steps
+
+1. Set `candidate` to 0 and `count` to 0.
+2. Iterate over each number `num` in the array.
+   a. If `count` is 0, assign `candidate = num`.
+   b. If `num` equals `candidate`, increment `count`; otherwise decrement `count`.
+3. After the loop, return `candidate` as the majority element.
+
+### Data Structures Used
+
+Only primitive `int` variables (`candidate` and `count`) are used; no additional collections or arrays are allocated.
+
+### Complexity Analysis
+
+- **Time Complexity:** O(n) – the array is traversed exactly once.
+- **Auxiliary Space Complexity:** O(1) – only two integer variables are used regardless of input size.
+
+### Java Code Explanation
+
+1: `int candidate = 0;` – initializes the variable that will hold the potential majority element.
+2: `int count = 0;` – initializes the counter that tracks the balance between the candidate and other numbers.
+4-11: `for (int num : nums) { ... }` – iterates through every element of the input array.
+5-7: `if (count == 0) { candidate = num; }` – when the current balance is zero, the algorithm adopts the current number as the new candidate.
+9-11: `if (num == candidate) { count++; } else { count--; }` – increases the balance if the current number matches the candidate; otherwise, decreases it.
+13: `return candidate;` – after processing all elements, the candidate is guaranteed to be the majority element per problem constraints.
+
+### Dry Run
+
+Example array: [3, 2, 3]
+- Start: candidate=0, count=0
+- First num=3: count==0 → candidate=3; num==candidate → count=1
+- Second num=2: num!=candidate → count=0
+- Third num=3: count==0 → candidate=3; num==candidate → count=1
+Loop ends, return candidate=3.
+
+### Expected Output
+
+3 – the element 3 appears more than ⌊3/2⌋ = 1 time, satisfying the majority condition.
+
+### Observations and Edge Cases
+
+• The algorithm relies on the guarantee that a majority element exists; otherwise, the final candidate might not be valid.
+• Initialization of `candidate` to 0 is safe because it is overwritten before any comparison when `count` is 0.
+• Works for negative numbers and the full integer range because only equality checks are performed.
+• No extra memory is allocated, making it suitable for large inputs within the given constraints.
+
+### Key Concepts Learned
+
+Boyer–Moore Majority Vote, greedy counting, linear scan, constant extra space, majority element property.
