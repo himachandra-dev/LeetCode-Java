@@ -77,3 +77,19 @@ For the above example the method returns **true** because the two strings are an
 
 ## Java Solution File
 The implementation is stored in **Sorting.java**.
+
+---
+
+## Approach: Frequency counting using a fixed-size integer array of length 26 to track character differences between the two strings.
+
+**Java file:** `HashMap.java`
+
+### Explanation
+The solution checks length equality, uses a 26‑element integer array to store the net frequency of each lowercase letter while scanning both strings once, and finally ensures all frequencies are zero to confirm an anagram.
+
+### Complexity Analysis
+- **Time Complexity:** O(n)
+- **Space Complexity:** O(1)
+
+### Key Concepts
+Frequency counting, character indexing with offset, linear time string processing, constant‑space algorithm.
