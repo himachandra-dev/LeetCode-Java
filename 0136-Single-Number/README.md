@@ -79,3 +79,46 @@ For the example `[2,2,1]` the algorithm returns `1`, which is the element that a
 
 ## Java Solution File
 `BruteForce.java`
+
+---
+
+## Bit Manipulation
+
+**Java File:** `BitManipulation.java`
+
+### Approach Explanation
+
+The solution iteratively XORs every element of the array. Because a XOR a = 0 and a XOR 0 = a, all numbers that appear twice cancel each other out, leaving the unique number.
+
+### Algorithm Steps
+
+1. Initialise an integer variable result to 0.\n2. Iterate over each number num in the input array.\n3. Update result with result ^ num (bitwise XOR).\n4. After the loop, result holds the value that appears only once.\n5. Return result.
+
+### Data Structures Used
+
+Only primitive int variables are used; no additional collections or complex data structures are required.
+
+### Complexity Analysis
+
+- **Time Complexity:** O(n) – the array is traversed once, performing a constant‑time XOR for each element.
+- **Auxiliary Space Complexity:** O(1) – only a single integer variable is used regardless of input size.
+
+### Java Code Explanation
+
+Line 1: Declares the class Solution as required by LeetCode.\nLine 2: Defines the public method singleNumber that receives an int array nums.\nLine 3: Declares and initialises an int variable result to 0 – the neutral element for XOR.\nLine 5-7: Enhanced for‑loop that visits each element num in nums. Inside the loop, result ^= num computes the XOR of the current result with num and stores it back into result.\nLine 9: Returns the final value of result, which is the single number.
+
+### Dry Run
+
+Example: nums = [4,1,2,1,2]\n- Initialise result = 0.\n- First element 4: result = 0 ^ 4 = 4.\n- Second element 1: result = 4 ^ 1 = 5.\n- Third element 2: result = 5 ^ 2 = 7.\n- Fourth element 1: result = 7 ^ 1 = 6 (cancels the previous 1).\n- Fifth element 2: result = 6 ^ 2 = 4 (cancels the previous 2).\nLoop ends; result = 4, which is the number that appears only once.
+
+### Expected Output
+
+For the example nums = [4,1,2,1,2] the algorithm returns 4, because all other numbers appear exactly twice and cancel out via XOR.
+
+### Observations and Edge Cases
+
+• XOR is associative and commutative, so order does not matter.\n• Works for negative integers as Java uses two's‑complement representation.\n• If the array length is 1, the loop simply returns that element, satisfying the edge case.\n• No overflow concerns because XOR operates bitwise on the existing 32‑bit representation.
+
+### Key Concepts Learned
+
+Bitwise XOR operator (^), properties of XOR (a ^ a = 0, a ^ 0 = a), associative/commutative laws, constant‑space algorithm design, handling of signed integers in Java.
