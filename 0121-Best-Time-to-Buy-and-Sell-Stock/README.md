@@ -76,3 +76,61 @@ For the first example the method returns 5; for the second example it returns 0.
 
 ## Java Solution File
 BruteForce.java
+
+---
+
+## Greedy
+
+**Java file:** `Greedy.java`
+
+### Explanation
+The solution scans the price array once, keeping track of the smallest price seen so far (the best day to buy) and the largest profit achievable by selling on the current day. If a new lower price appears, it becomes the new buying candidate; otherwise, the potential profit is evaluated and the maximum profit is updated. The final maximum profit is returned, or 0 if no profitable transaction exists.
+
+### Algorithm Explanation
+1. Initialise minPrice to Integer.MAX_VALUE and maxProfit to 0.
+2. Iterate over each price in the input array.
+3. If the current price is lower than minPrice, update minPrice.
+4. Otherwise, compute profit = price - minPrice and update maxProfit with the larger of the existing maxProfit and this profit.
+5. After the loop, return maxProfit.
+
+### Data Structures Used
+Primitive int variables (minPrice, maxProfit) and the input int[] array; iteration uses Java's enhanced for‑loop.
+
+### Complexity Analysis
+- **Time Complexity:** O(n)
+- **Space Complexity:** O(1)
+
+### Java Code Explanation
+Line 1: Define class Solution as required by LeetCode.
+Line 2: Declare method maxProfit that receives an int[] prices and returns an int.
+Line 3: Initialise minPrice with the largest possible int value so any real price will be smaller.
+Line 4: Initialise maxProfit to 0 because profit cannot be negative.
+Line 5: Begin enhanced for‑loop to visit each price in the array.
+Line 6‑8: If the current price is less than the smallest price seen so far, assign it to minPrice (a better buying day).
+Line 9‑10: Otherwise, calculate the profit of selling today after buying at minPrice and update maxProfit if this profit is larger.
+Line 12: After processing all days, return the maximum profit found.
+Line 13: Close method.
+Line 14: Close class.
+
+### Dry Run
+Example: prices = [7,1,5,3,6,4]
+- Initialise minPrice = INF, maxProfit = 0.
+- price=7: 7 < INF → minPrice=7.
+- price=1: 1 < 7 → minPrice=1.
+- price=5: 5 >= 1 → profit=5-1=4 → maxProfit=4.
+- price=3: 3 >= 1 → profit=3-1=2 → maxProfit stays 4.
+- price=6: 6 >= 1 → profit=6-1=5 → maxProfit=5.
+- price=4: 4 >= 1 → profit=4-1=3 → maxProfit stays 5.
+Loop ends, return 5.
+
+### Expected Output
+5
+
+### Important Observations and Edge Cases
+• If the price sequence is strictly decreasing, minPrice keeps updating and maxProfit remains 0, which correctly represents no profitable transaction.
+• The algorithm works for the minimum allowed length (1) by returning 0, because the loop never finds a selling day after a buying day.
+• All operations are O(1) per element, making the solution linear time and constant extra space.
+• No additional data structures (e.g., stacks, hash maps) are required.
+
+### Key Concepts
+Greedy algorithm, single‑pass scanning, tracking a running minimum, profit calculation, handling of edge cases where no profit is possible.
