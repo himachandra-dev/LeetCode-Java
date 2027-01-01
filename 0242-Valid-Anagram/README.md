@@ -148,3 +148,76 @@ true
 • In‑place sorting of primitive arrays using Arrays.sort (dual‑pivot quicksort).
 • Comparing arrays for equality with Arrays.equals.
 • Early exit pattern based on length mismatch.
+
+---
+
+## Counting Array
+
+**Java File:** `CountingArray.java`
+
+### Approach Explanation
+
+The solution counts how many times each lowercase letter appears in the first string and subtracts the count for the second string using a fixed-size array of length 26. If after processing both strings every counter is zero, the two strings are anagrams.
+
+### Algorithm Steps
+
+1. If s.length() != t.length(), return false.
+2. Create an int[26] array called count, initialized to zeros.
+3. For each index i from 0 to s.length()-1: increment count[s.charAt(i) - 'a'] and decrement count[t.charAt(i) - 'a'].
+4. After the loop, scan the count array; if any entry is non‑zero, return false.
+5. If all entries are zero, return true.
+
+### Data Structures Used
+
+int[] count (size 26) – stores the net frequency difference between characters of s and t.
+
+### Complexity Analysis
+
+- **Time Complexity:** O(n) where n is the length of the input strings (they have equal length after the initial length check). The algorithm makes a single pass over the characters.
+- **Auxiliary Space Complexity:** O(1) auxiliary space. The only extra data structure is an int[26] array, whose size does not depend on the input size.
+
+### Java Code Explanation
+
+Line 1: import java.util.*; – imports the utility package (not used in this solution but harmless).
+Line 3: class Solution { – LeetCode expects a class named Solution.
+Line 4: public boolean isAnagram(String s, String t) { – method signature required by the problem.
+Line 5-7: if (s.length() != t.length()) { return false; } – early exit when lengths differ, because anagrams must have identical length.
+Line 8: int[] count = new int[26]; – creates a frequency array for the 26 lowercase English letters.
+Line 9-11: for (int i = 0; i < s.length(); i++) { count[s.charAt(i) - 'a']++; count[t.charAt(i) - 'a']--; } – iterates over both strings simultaneously; the first statement increments the slot for the character from s, the second decrements the slot for the character from t.
+Line 12-15: for (int j = 0; j < count.length; j++) { if (count[j] != 0) { return false; } } – checks whether any character has a non‑zero net count; a non‑zero value means the two strings differ in that character's frequency.
+Line 16: return true; – all counts are zero, therefore s and t are anagrams.
+Line 17: } – closes the method.
+Line 18: } – closes the class.
+
+### Dry Run
+
+Example: s = "anagram", t = "nagaram".
+- Lengths are both 7, so the algorithm proceeds.
+- count array starts as all zeros.
+- i=0: s[0]='a' → count[0] becomes 1; t[0]='n' → count[13] becomes -1.
+- i=1: s[1]='n' → count[13] becomes 0; t[1]='a' → count[0] becomes 0.
+- i=2: s[2]='a' → count[0] becomes 1; t[2]='g' → count[6] becomes -1.
+- i=3: s[3]='g' → count[6] becomes 0; t[3]='a' → count[0] becomes 0.
+- i=4: s[4]='r' → count[17] becomes 1; t[4]='r' → count[17] becomes 0.
+- i=5: s[5]='a' → count[0] becomes 1; t[5]='a' → count[0] becomes 0.
+- i=6: s[6]='m' → count[12] becomes 1; t[6]='m' → count[12] becomes 0.
+- After the loop, every entry in count is 0. The second loop finds no non‑zero entry and the method returns true.
+
+### Expected Output
+
+true – the two strings contain exactly the same letters with the same frequencies, so they are anagrams.
+
+### Observations and Edge Cases
+
+• The algorithm relies on the constraint that the strings contain only lowercase English letters; otherwise the fixed size of 26 would be insufficient.
+• An early length check avoids unnecessary work when the strings differ in size.
+• Using a single array and a single pass makes the solution both time‑optimal (O(n)) and space‑optimal (O(1) auxiliary).
+• For Unicode or case‑insensitive scenarios, the array would need to be replaced by a HashMap<Character,Integer> or a larger frequency table.
+
+### Key Concepts Learned
+
+• Frequency counting
+• Character arithmetic (char - 'a')
+• Fixed‑size auxiliary array as a lightweight hash table
+• Early exit conditions
+• Linear time algorithms
