@@ -78,3 +78,73 @@ For the above example the method returns **true**, indicating that "nagaram" is 
 
 ## Java Solution File
 `BruteForce.java`
+
+---
+
+## Sorting
+
+**Java File:** `Sorting.java`
+
+### Approach Explanation
+
+The solution converts both input strings to character arrays, sorts each array, and then checks whether the sorted arrays are identical. If the lengths differ, it returns false immediately.
+
+### Algorithm Steps
+
+1. If the lengths of s and t differ, return false.
+2. Convert s to a char array a.
+3. Convert t to a char array b.
+4. Sort array a using Arrays.sort.
+5. Sort array b using Arrays.sort.
+6. Compare the sorted arrays with Arrays.equals and return the result.
+
+### Data Structures Used
+
+Two primitive char[] arrays are used to hold the characters of the input strings after conversion. No additional collections are employed.
+
+### Complexity Analysis
+
+- **Time Complexity:** O(n log n) where n is the length of the strings. The dominant cost is sorting the two character arrays.
+- **Auxiliary Space Complexity:** O(n) auxiliary space. Two char[] arrays of size n are created; the in‑place quicksort uses O(log n) stack space, which is dominated by the arrays themselves.
+
+### Java Code Explanation
+
+1: import java.util.*; // Imports utility classes needed for Arrays.
+2: class Solution { // LeetCode expects a class named Solution.
+3:     public boolean isAnagram(String s, String t) { // Method signature required by the problem.
+4:         if (s.length() != t.length()){ // Quick length check; unequal lengths cannot be anagrams.
+5:             return false; // Return false early if lengths differ.
+6:         }
+7:         char[] a = s.toCharArray(); // Convert first string to a mutable char array.
+8:         char[] b = t.toCharArray(); // Convert second string to a mutable char array.
+9:         Arrays.sort(a); // Sort characters of the first string in ascending order.
+10:         Arrays.sort(b); // Sort characters of the second string in ascending order.
+11:         return Arrays.equals(a,b); // Compare the two sorted arrays element‑by‑element; true if identical.
+12:     }
+13: } // End of class.
+
+### Dry Run
+
+Example: s = "anagram", t = "nagaram".
+Step 1: Lengths are both 7, so continue.
+Step 2: a = ['a','n','a','g','r','a','m']; b = ['n','a','g','a','r','a','m'].
+Step 3: After sorting, a becomes ['a','a','a','g','m','n','r']; b becomes ['a','a','a','g','m','n','r'].
+Step 4: Arrays.equals compares each position; all match, so the method returns true.
+
+### Expected Output
+
+true
+
+### Observations and Edge Cases
+
+• The algorithm works only for lowercase English letters as guaranteed by the constraints; it does not handle Unicode or case‑insensitive comparisons.
+• An early length check avoids unnecessary work for strings of different sizes.
+• Sorting incurs O(n log n) time, which is acceptable for the given limits (n ≤ 5·10⁴).
+• The solution uses O(n) extra space for the two character arrays; this could be reduced with a counting array (HashMap/array) but is not required for an easy‑level solution.
+
+### Key Concepts Learned
+
+• Converting String to char[] with toCharArray().
+• In‑place sorting of primitive arrays using Arrays.sort (dual‑pivot quicksort).
+• Comparing arrays for equality with Arrays.equals.
+• Early exit pattern based on length mismatch.
