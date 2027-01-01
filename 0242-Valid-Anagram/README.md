@@ -1,223 +1,274 @@
-# Valid Anagram (242)
+# 242. Valid Anagram
 
 ## Problem Information
-- **Difficulty**: Easy
-- **LeetCode URL**: https://leetcode.com/problems/valid-anagram/
-- **Topics**: Hash Table, String, Sorting
+
+- **Difficulty:** Easy
+- **LeetCode:** [Valid Anagram](https://leetcode.com/problems/valid-anagram/)
+- **Topics:** Hash Table, String, Sorting
 
 ## Problem Statement
-Given two strings `s` and `t`, return `true` if `t` is an **anagram** of `s`, and `false` otherwise.
 
-An anagram means that the two strings contain the same characters with exactly the same frequencies, possibly in a different order.
+Given two strings `s` and `t`, return `true` if `t` is an anagram of `s`, and `false` otherwise.
+
+An anagram contains the same characters with exactly the same frequencies, possibly in a different order.
 
 ## Input and Output
-- **Input**: Two strings `s` and `t` consisting of lowercase English letters.
-- **Output**: A boolean value – `true` if `t` is an anagram of `s`, otherwise `false`.
+
+- **Input:** Two strings `s` and `t` consisting of lowercase English letters.
+- **Output:** `true` if the strings are anagrams; otherwise, `false`.
 
 ## Examples
-| s | t | Output | Explanation |
-|---|---|--------|-------------|
-| "anagram" | "nagaram" | true | Both strings contain the same letters with the same counts. |
-| "rat" | "car" | false | The letters differ, so they are not anagrams. |
+
+| s | t | Output |
+|---|---|---|
+| `"anagram"` | `"nagaram"` | `true` |
+| `"rat"` | `"car"` | `false` |
 
 ## Constraints
+
 - `1 <= s.length, t.length <= 5 * 10^4`
 - `s` and `t` consist of lowercase English letters.
 
-## Brute Force (ArrayList removal)
+---
 
-### Algorithm Explanation
-1. **Length Check** – If the two strings have different lengths, they cannot be anagrams; return `false`.
-2. **Populate List** – Create an empty `ArrayList<Character>` and add every character of `s` to it.
-3. **Remove Matching Characters** – Iterate over each character in `t` and remove one occurrence of that character from the list using `remove(Character.valueOf(...))`.
-4. **Result Determination** – After processing all characters, if the list is empty, every character from `s` found a counterpart in `t`; return `true`. Otherwise, return `false`.
+## 1. Brute Force (ArrayList Removal)
+
+**Java File:** `BruteForce.java`
+
+### Approach Explanation
+
+Store all characters of the first string in an `ArrayList`. Iterate through the second string and remove one matching occurrence for each character. If the list becomes empty, both strings contain the same characters with identical frequencies.
+
+### Algorithm Steps
+
+1. Check whether the lengths of both strings are equal. If not, return `false`.
+2. Create an `ArrayList<Character>`.
+3. Add every character of `s` to the list.
+4. Iterate through `t` and remove one matching character from the list.
+5. Return `true` if the list is empty; otherwise, return `false`.
 
 ### Data Structures Used
-- **ArrayList<Character>** – Holds the characters of the first string and allows removal of a specific character.
+
+- `ArrayList<Character>` – Stores the characters of the first string and supports removing individual occurrences.
 
 ### Complexity Analysis
-- **Time Complexity**: **O(n²)** where *n* is the length of the strings. Adding *n* characters is O(n). Each of the *n* removals may scan up to O(n) elements in the list, leading to quadratic time.
-- **Auxiliary Space Complexity**: **O(n)** for the `ArrayList` that stores the characters of `s`.
+
+- **Time Complexity:** O(n²) – Each removal may require searching and shifting elements in the list.
+- **Auxiliary Space Complexity:** O(n) – The list stores up to n characters.
 
 ### Java Code Explanation
-- **Import Statement** – `import java.util.*;` brings in `ArrayList` and other utilities.
-- **Method Signature** – `public boolean isAnagram(String s, String t)` matches LeetCode's required format.
-- **Length Equality Check** – Lines 5‑7 return `false` immediately when lengths differ.
-- **List Creation** – Line 8 creates the `ArrayList<Character>` named `a`.
-- **Populate List** – Lines 9‑11 loop over `s`, adding each character to `a`.
-- **Removal Loop** – Lines 12‑14 loop over `t`, removing the first occurrence of each character from `a`. `Character.valueOf` converts the primitive `char` to its wrapper so that `remove(Object)` is invoked.
-- **Final Check** – Lines 15‑19 return `true` if `a` is empty, otherwise `false`.
 
-### Dry Run (Example: s = "anagram", t = "nagaram")
-1. Lengths are both 7 → continue.
-2. After populating the list: `a = [a, n, a, g, r, a, m]`.
-3. Process each character of `t`:
-   - Remove `'n'` → `a = [a, a, g, r, a, m]`
-   - Remove `'a'` → `a = [a, g, r, a, m]`
-   - Remove `'g'` → `a = [a, r, a, m]`
-   - Remove `'a'` → `a = [r, a, m]`
-   - Remove `'r'` → `a = [a, m]`
-   - Remove `'a'` → `a = [m]`
-   - Remove `'m'` → `a = []`
-4. List is empty → method returns `true`.
+1. `import java.util.*;` – Imports Java utility classes.
+2. Check whether the string lengths are equal.
+3. Create an `ArrayList<Character>` named `a`.
+4. Use a loop to insert every character of `s`.
+5. Iterate through `t` and remove matching characters using `Character.valueOf()`.
+6. Check whether the list is empty.
+7. Return `true` if all characters were removed; otherwise, return `false`.
+
+### Dry Run
+
+**Input:** `s = "anagram"`, `t = "nagaram"`
+
+| Operation | Remaining List |
+|---|---|
+| Initial list | `[a, n, a, g, r, a, m]` |
+| Remove `n` | `[a, a, g, r, a, m]` |
+| Remove `a` | `[a, g, r, a, m]` |
+| Remove `g` | `[a, r, a, m]` |
+| Remove `a` | `[r, a, m]` |
+| Remove `r` | `[a, m]` |
+| Remove `a` | `[m]` |
+| Remove `m` | `[]` |
+
+The list becomes empty, so the method returns `true`.
 
 ### Expected Output
-For the above example the method returns **true**, indicating that "nagaram" is an anagram of "anagram".
 
-### Important Observations and Edge Cases
-- The algorithm correctly handles duplicate characters because each removal deletes only one occurrence.
-- If `t` contains a character not present in `s`, the removal fails, leaving the list non‑empty and resulting in `false`.
-- The initial length check eliminates cases where the strings differ in size, saving unnecessary work.
-- The quadratic time complexity makes this solution unsuitable for the upper constraint (`5 * 10^4`) in performance‑critical contexts.
+`true`
+
+### Observations and Edge Cases
+
+- Handles repeated characters by removing only one occurrence at a time.
+- Returns `false` if a character cannot be found.
+- The length check avoids unnecessary processing.
+- Quadratic time complexity makes this approach inefficient for large inputs.
 
 ### Key Concepts Learned
-- Using `ArrayList` for dynamic collections.
-- Autoboxing with `Character` and the difference between `remove(int index)` and `remove(Object o)`.
-- Brute‑force multiset comparison by explicit element removal.
-- Importance of early exit checks (length comparison).
 
-## Java Solution File
-`BruteForce.java`
+- Java ArrayList operations.
+- Character wrapper classes and autoboxing.
+- Difference between `remove(int)` and `remove(Object)`.
+- Brute-force character matching.
 
 ---
 
-## Sorting
+## 2. Sorting
 
 **Java File:** `Sorting.java`
 
 ### Approach Explanation
 
-The solution converts both input strings to character arrays, sorts each array, and then checks whether the sorted arrays are identical. If the lengths differ, it returns false immediately.
+Convert both strings into character arrays and sort them. If the sorted arrays are identical, the original strings contain the same characters with the same frequencies and are therefore anagrams.
 
 ### Algorithm Steps
 
-1. If the lengths of s and t differ, return false.
-2. Convert s to a char array a.
-3. Convert t to a char array b.
-4. Sort array a using Arrays.sort.
-5. Sort array b using Arrays.sort.
-6. Compare the sorted arrays with Arrays.equals and return the result.
+1. Compare the lengths of both strings. If they differ, return `false`.
+2. Convert both strings into character arrays.
+3. Sort both arrays using `Arrays.sort()`.
+4. Compare the sorted arrays using `Arrays.equals()`.
+5. Return the comparison result.
 
 ### Data Structures Used
 
-Two primitive char[] arrays are used to hold the characters of the input strings after conversion. No additional collections are employed.
+- Two `char[]` arrays – Store the characters of both strings.
 
 ### Complexity Analysis
 
-- **Time Complexity:** O(n log n) where n is the length of the strings. The dominant cost is sorting the two character arrays.
-- **Auxiliary Space Complexity:** O(n) auxiliary space. Two char[] arrays of size n are created; the in‑place quicksort uses O(log n) stack space, which is dominated by the arrays themselves.
+- **Time Complexity:** O(n log n) – Sorting both character arrays.
+- **Auxiliary Space Complexity:** O(n) – Two character arrays of size n are created. Sorting may also require implementation-dependent additional space.
 
 ### Java Code Explanation
 
-1: import java.util.*; // Imports utility classes needed for Arrays.
-2: class Solution { // LeetCode expects a class named Solution.
-3:     public boolean isAnagram(String s, String t) { // Method signature required by the problem.
-4:         if (s.length() != t.length()){ // Quick length check; unequal lengths cannot be anagrams.
-5:             return false; // Return false early if lengths differ.
-6:         }
-7:         char[] a = s.toCharArray(); // Convert first string to a mutable char array.
-8:         char[] b = t.toCharArray(); // Convert second string to a mutable char array.
-9:         Arrays.sort(a); // Sort characters of the first string in ascending order.
-10:         Arrays.sort(b); // Sort characters of the second string in ascending order.
-11:         return Arrays.equals(a,b); // Compare the two sorted arrays element‑by‑element; true if identical.
-12:     }
-13: } // End of class.
+1. Import the Java utility package for array operations.
+2. Check whether the lengths of `s` and `t` are equal.
+3. Convert `s` into character array `a`.
+4. Convert `t` into character array `b`.
+5. Sort `a` using `Arrays.sort(a)`.
+6. Sort `b` using `Arrays.sort(b)`.
+7. Compare both arrays using `Arrays.equals(a, b)`.
+8. Return `true` if both sorted arrays match.
 
 ### Dry Run
 
-Example: s = "anagram", t = "nagaram".
-Step 1: Lengths are both 7, so continue.
-Step 2: a = ['a','n','a','g','r','a','m']; b = ['n','a','g','a','r','a','m'].
-Step 3: After sorting, a becomes ['a','a','a','g','m','n','r']; b becomes ['a','a','a','g','m','n','r'].
-Step 4: Arrays.equals compares each position; all match, so the method returns true.
+**Input:** `s = "anagram"`, `t = "nagaram"`
+
+| Stage | Array A | Array B |
+|---|---|---|
+| Initial | `[a,n,a,g,r,a,m]` | `[n,a,g,a,r,a,m]` |
+| After sorting | `[a,a,a,g,m,n,r]` | `[a,a,a,g,m,n,r]` |
+| Comparison | Equal | Equal |
+
+Both arrays are identical, so the method returns `true`.
 
 ### Expected Output
 
-true
+`true`
 
 ### Observations and Edge Cases
 
-• The algorithm works only for lowercase English letters as guaranteed by the constraints; it does not handle Unicode or case‑insensitive comparisons.
-• An early length check avoids unnecessary work for strings of different sizes.
-• Sorting incurs O(n log n) time, which is acceptable for the given limits (n ≤ 5·10⁴).
-• The solution uses O(n) extra space for the two character arrays; this could be reduced with a counting array (HashMap/array) but is not required for an easy‑level solution.
+- Sorting places identical characters in the same order.
+- Repeated characters are handled correctly.
+- The length check avoids unnecessary sorting.
+- This approach supports the lowercase English letter constraints of the problem.
 
 ### Key Concepts Learned
 
-• Converting String to char[] with toCharArray().
-• In‑place sorting of primitive arrays using Arrays.sort (dual‑pivot quicksort).
-• Comparing arrays for equality with Arrays.equals.
-• Early exit pattern based on length mismatch.
+- String-to-character-array conversion using `toCharArray()`.
+- Java array sorting using `Arrays.sort()`.
+- Array comparison using `Arrays.equals()`.
+- Sorting-based problem solving.
 
 ---
 
-## Counting Array
+## 3. Character Frequency Counting
 
 **Java File:** `CountingArray.java`
 
 ### Approach Explanation
 
-The solution counts how many times each lowercase letter appears in the first string and subtracts the count for the second string using a fixed-size array of length 26. If after processing both strings every counter is zero, the two strings are anagrams.
+Use an integer array of size 26 to track the frequency difference between the two strings. Increment the count for every character in `s` and decrement the corresponding count for every character in `t`.
+
+If every count is zero after processing both strings, they are anagrams.
 
 ### Algorithm Steps
 
-1. If s.length() != t.length(), return false.
-2. Create an int[26] array called count, initialized to zeros.
-3. For each index i from 0 to s.length()-1: increment count[s.charAt(i) - 'a'] and decrement count[t.charAt(i) - 'a'].
-4. After the loop, scan the count array; if any entry is non‑zero, return false.
-5. If all entries are zero, return true.
+1. Check whether the lengths of both strings are equal. If not, return `false`.
+2. Create an integer array `count` of size 26.
+3. Iterate through both strings simultaneously.
+4. Increment the frequency of the character from `s`.
+5. Decrement the frequency of the character from `t`.
+6. Check every position in the frequency array.
+7. If any count is non-zero, return `false`.
+8. Otherwise, return `true`.
 
 ### Data Structures Used
 
-int[] count (size 26) – stores the net frequency difference between characters of s and t.
+- `int[] count` – A fixed-size array containing 26 elements, representing the lowercase English alphabet.
 
 ### Complexity Analysis
 
-- **Time Complexity:** O(n) where n is the length of the input strings (they have equal length after the initial length check). The algorithm makes a single pass over the characters.
-- **Auxiliary Space Complexity:** O(1) auxiliary space. The only extra data structure is an int[26] array, whose size does not depend on the input size.
+- **Time Complexity:** O(n) – One traversal of both strings followed by a traversal of the fixed-size frequency array.
+- **Auxiliary Space Complexity:** O(1) – The frequency array always contains exactly 26 elements.
 
 ### Java Code Explanation
 
-Line 1: import java.util.*; – imports the utility package (not used in this solution but harmless).
-Line 3: class Solution { – LeetCode expects a class named Solution.
-Line 4: public boolean isAnagram(String s, String t) { – method signature required by the problem.
-Line 5-7: if (s.length() != t.length()) { return false; } – early exit when lengths differ, because anagrams must have identical length.
-Line 8: int[] count = new int[26]; – creates a frequency array for the 26 lowercase English letters.
-Line 9-11: for (int i = 0; i < s.length(); i++) { count[s.charAt(i) - 'a']++; count[t.charAt(i) - 'a']--; } – iterates over both strings simultaneously; the first statement increments the slot for the character from s, the second decrements the slot for the character from t.
-Line 12-15: for (int j = 0; j < count.length; j++) { if (count[j] != 0) { return false; } } – checks whether any character has a non‑zero net count; a non‑zero value means the two strings differ in that character's frequency.
-Line 16: return true; – all counts are zero, therefore s and t are anagrams.
-Line 17: } – closes the method.
-Line 18: } – closes the class.
+1. Import the Java utility package (not required by the actual counting logic).
+2. Check whether the lengths of `s` and `t` are equal.
+3. Create `int[] count = new int[26]` to store character frequencies.
+4. Iterate through both strings using a single loop.
+5. `count[s.charAt(i) - 'a']++` increments the frequency of the current character in `s`.
+6. `count[t.charAt(i) - 'a']--` decrements the frequency of the corresponding character in `t`.
+7. Iterate through the frequency array.
+8. If any element is non-zero, return `false`.
+9. If all elements are zero, return `true`.
 
 ### Dry Run
 
-Example: s = "anagram", t = "nagaram".
-- Lengths are both 7, so the algorithm proceeds.
-- count array starts as all zeros.
-- i=0: s[0]='a' → count[0] becomes 1; t[0]='n' → count[13] becomes -1.
-- i=1: s[1]='n' → count[13] becomes 0; t[1]='a' → count[0] becomes 0.
-- i=2: s[2]='a' → count[0] becomes 1; t[2]='g' → count[6] becomes -1.
-- i=3: s[3]='g' → count[6] becomes 0; t[3]='a' → count[0] becomes 0.
-- i=4: s[4]='r' → count[17] becomes 1; t[4]='r' → count[17] becomes 0.
-- i=5: s[5]='a' → count[0] becomes 1; t[5]='a' → count[0] becomes 0.
-- i=6: s[6]='m' → count[12] becomes 1; t[6]='m' → count[12] becomes 0.
-- After the loop, every entry in count is 0. The second loop finds no non‑zero entry and the method returns true.
+**Input:** `s = "anagram"`, `t = "nagaram"`
+
+Initially, all 26 frequency values are zero.
+
+| Index | Character in s | Character in t | Relevant frequency change |
+|---|---|---|---|
+| 0 | a | n | a: +1, n: -1 |
+| 1 | n | a | n: 0, a: 0 |
+| 2 | a | g | a: +1, g: -1 |
+| 3 | g | a | g: 0, a: 0 |
+| 4 | r | r | r: 0 |
+| 5 | a | a | a: 0 |
+| 6 | m | m | m: 0 |
+
+After processing all characters, every frequency is zero.
+
+Therefore, the method returns `true`.
 
 ### Expected Output
 
-true – the two strings contain exactly the same letters with the same frequencies, so they are anagrams.
+`true`
 
 ### Observations and Edge Cases
 
-• The algorithm relies on the constraint that the strings contain only lowercase English letters; otherwise the fixed size of 26 would be insufficient.
-• An early length check avoids unnecessary work when the strings differ in size.
-• Using a single array and a single pass makes the solution both time‑optimal (O(n)) and space‑optimal (O(1) auxiliary).
-• For Unicode or case‑insensitive scenarios, the array would need to be replaced by a HashMap<Character,Integer> or a larger frequency table.
+- Handles repeated characters correctly through frequency counting.
+- A non-zero frequency indicates that the strings contain different character counts.
+- The length check provides an early exit.
+- The implementation assumes lowercase English letters (`a`–`z`), as guaranteed by the problem constraints.
+- This is the most efficient of the three submitted approaches in terms of time and auxiliary space.
 
 ### Key Concepts Learned
 
-• Frequency counting
-• Character arithmetic (char - 'a')
-• Fixed‑size auxiliary array as a lightweight hash table
-• Early exit conditions
-• Linear time algorithms
+- Character frequency counting.
+- Character arithmetic using `char - 'a'`.
+- Fixed-size arrays.
+- Simultaneous traversal of two strings.
+- Linear-time algorithm design.
+
+---
+
+## Approach Comparison
+
+| Approach | Time Complexity | Auxiliary Space |
+|---|---|---|
+| ArrayList Removal | O(n²) | O(n) |
+| Sorting | O(n log n) | O(n) |
+| Frequency Counting | O(n) | O(1) |
+
+## Conclusion
+
+This problem demonstrates three different ways to verify anagrams:
+
+1. **ArrayList Removal:** Matches and removes individual characters.
+2. **Sorting:** Sorts both strings and compares their character arrays.
+3. **Frequency Counting:** Tracks character frequencies using a fixed-size array.
+
+Frequency counting provides the best time and auxiliary-space complexity among these three submitted approaches.
