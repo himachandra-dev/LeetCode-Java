@@ -1,183 +1,584 @@
 # Median of Two Sorted Arrays (Problem 4)
 
 ## Problem Information
-- **Difficulty**: Hard
-- **LeetCode URL**: https://leetcode.com/problems/median-of-two-sorted-arrays/
-- **Topics**: Array, Binary Search, Divide and Conquer
+
+- **Difficulty:** Hard
+- **LeetCode:** [Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/)
+- **Topics:** Array, Binary Search, Divide and Conquer
 
 ## Problem Statement
-Given two sorted arrays `nums1` and `nums2` of size `m` and `n` respectively, return **the median** of the two sorted arrays.
 
-The overall run time complexity should be `O(log (m+n))`.
+Given two sorted arrays `nums1` and `nums2`, return the median of the two sorted arrays.
+
+The overall runtime complexity should be **O(log(m + n))**.
 
 ## Input and Output
-- **Input**: Two integer arrays `nums1` and `nums2` (both may be empty, but `m + n >= 1`).
-- **Output**: A `double` representing the median of the combined sorted elements.
+
+- **Input:** Two integer arrays `nums1` and `nums2`.
+- **Output:** A `double` representing the median of all combined elements.
 
 ## Examples
+
 **Example 1**
-```
-Input: nums1 = [1,3], nums2 = [2]
-Output: 2.00000
-Explanation: Merged array = [1,2,3] and median is 2.
+
+```text
+Input:
+nums1 = [1,3]
+nums2 = [2]
+
+Output:
+2.00000
+
+Explanation:
+Merged array = [1,2,3]
+Median = 2
 ```
 
 **Example 2**
-```
-Input: nums1 = [1,2], nums2 = [3,4]
-Output: 2.50000
-Explanation: Merged array = [1,2,3,4] and median is (2 + 3) / 2 = 2.5.
+
+```text
+Input:
+nums1 = [1,2]
+nums2 = [3,4]
+
+Output:
+2.50000
+
+Explanation:
+Merged array = [1,2,3,4]
+Median = (2 + 3) / 2 = 2.5
 ```
 
 ## Constraints
-- `0 <= m <= 1000`
-- `0 <= n <= 1000`
-- `1 <= m + n <= 2000`
-- `-10^6 <= nums1[i], nums2[i] <= 10^6`
 
-## Sorting
-
-### Algorithm Explanation
-1. Compute the lengths `n` and `m` of the two input arrays.
-2. Allocate a new integer array `result` of size `n + m`.
-3. Copy every element of `nums1` into the first `n` positions of `result`.
-4. Copy every element of `nums2` into `result` starting at index `n`.
-5. Sort `result` using `Arrays.sort` (Java’s built‑in TimSort).
-6. If the total length is even, the median is the average of the two middle values; otherwise it is the middle value.
-7. Return the median as a `double`.
-
-### Data Structures Used
-- **`int[] result`** – a temporary array that holds all elements from both input arrays before sorting.
-
-### Complexity Analysis
-- **Time Complexity**: `O((m + n) log (m + n))`. Copying the arrays is linear, and the dominant operation is sorting the combined array.
-- **Auxiliary Space Complexity**: `O(m + n)`. The extra array `result` stores all elements, and Java’s sorting algorithm may allocate additional temporary space proportional to the array size.
-
-### Java Code Explanation
-- **Import**: `java.util.Arrays` provides the `sort` method.
-- **Method Signature**: `public double findMedianSortedArrays(int[] nums1, int[] nums2)` matches LeetCode’s required format.
-- **Lines 5‑6**: Store the lengths of the input arrays.
-- **Line 7**: Create the temporary array `result`.
-- **Lines 9‑11**: First `for` loop copies `nums1` into `result`.
-- **Lines 13‑15**: Second `for` loop copies `nums2` after the elements of `nums1`.
-- **Line 17**: Sort the combined array.
-- **Lines 18‑24**: Determine whether the total length is even or odd and compute the median accordingly. The division by `2.0` ensures a floating‑point result.
-- **Line 26**: Return the computed median.
-
-### Dry Run (Example 1)
-Input: `nums1 = [1,3]`, `nums2 = [2]`
-1. `n = 2`, `m = 1`, allocate `result[3]`.
-2. After copying `nums1`: `result = [1, 3, 0]`.
-3. After copying `nums2`: `result = [1, 3, 2]`.
-4. Sort: `result = [1, 2, 3]`.
-5. Length `len = 3` (odd) → median = `result[1] = 2`.
-6. Return `2.0`.
-
-### Expected Output
-For the above example the method returns `2.0` because the merged sorted array is `[1,2,3]` and the middle element is `2`.
-
-## Important Observations and Edge Cases
-- The algorithm works even when one of the input arrays is empty; the non‑empty array is simply copied and sorted.
-- Because the median is returned as a `double`, the division by `2.0` correctly produces a fractional result for even‑length inputs.
-- The solution does **not** achieve the optimal `O(log (m+n))` time complexity required by the problem statement; it uses sorting, which is `O((m+n) log (m+n))`.
-- Integer overflow is not a concern here because the sum of two `int` values is cast to `double` before division.
-
-## Key Concepts Learned
-- Merging two arrays into a single container.
-- Using Java’s `Arrays.sort` (TimSort) for efficient sorting.
-- Calculating median for both even and odd sized collections.
-- Handling primitive arrays and basic loop constructs.
-
-## Java Solution File
-Sorting.java
+- `0 <= nums1.length <= 1000`
+- `0 <= nums2.length <= 1000`
+- `1 <= nums1.length + nums2.length <= 2000`
+- `-10⁶ <= nums1[i], nums2[i] <= 10⁶`
 
 ---
 
-## Binary Search Partition
+# Approach 1: Sorting
 
-**Java File:** `BinarySearch.java`
+**Java Solution File:** `Sorting.java`
 
-### Approach Explanation
+## 1. Approach Explanation
 
-The solution uses a binary‑search based partitioning technique. By always binary‑searching the shorter array, it finds a split point where the left side of both arrays contains exactly half of the total elements and all elements on the left are less than or equal to those on the right. The median is then derived from the border elements of the partitions.
+This approach combines both input arrays into a single array and sorts the resulting array.
 
-### Algorithm Steps
+After sorting, the median is calculated based on whether the total number of elements is odd or even.
 
-1. If nums1 is longer than nums2, swap them so that nums1 is the shorter array.
-2. Initialise low = 0 and high = length of nums1. Compute half = (n + m + 1) / 2, where n and m are the lengths of nums1 and nums2.
-3. While low <= high: 
-   a. i = (low + high) / 2 (partition index for nums1).
-   b. j = half - i (partition index for nums2).
-   c. left1 = (i == 0) ? -∞ : nums1[i‑1]; right1 = (i == n) ? +∞ : nums1[i];
-   d. left2 = (j == 0) ? -∞ : nums2[j‑1]; right2 = (j == m) ? +∞ : nums2[j];
-   e. If left1 <= right2 && left2 <= right1, correct partition found: 
-        i. If total length is odd, median = max(left1, left2).
-        ii. Else median = (max(left1, left2) + min(right1, right2)) / 2.
-   f. Else if left1 > right2, move high = i‑1 (need smaller i).
-   g. Else, move low = i+1 (need larger i).
-4. Return the computed median.
+## 2. Algorithm Steps
 
-### Data Structures Used
+1. Calculate the lengths of both input arrays.
+2. Create a new array of size `n + m`.
+3. Copy all elements from `nums1` into the new array.
+4. Copy all elements from `nums2` into the remaining positions.
+5. Sort the combined array using `Arrays.sort()`.
+6. Calculate the total number of elements.
+7. If the total length is odd, return the middle element.
+8. If the total length is even, return the average of the two middle elements.
 
-Primitive int[] arrays for the two sorted inputs. Integer sentinel values (Integer.MIN_VALUE and Integer.MAX_VALUE) are used to represent -∞ and +∞ when a partition touches the array boundaries.
+## 3. Data Structures Used
 
-### Complexity Analysis
+- **int[] result:** Temporary array that stores all elements from both input arrays.
+- **Arrays.sort():** Java utility method used to sort the combined array.
 
-- **Time Complexity:** O(log(min(m, n))) – the algorithm performs a binary search on the smaller of the two input arrays, halving the search space each iteration.
-- **Auxiliary Space Complexity:** O(1) auxiliary – only a constant number of primitive variables are used; the input arrays themselves are not counted.
+## 4. Complexity Analysis
 
-### Java Code Explanation
+- **Time Complexity:** O((m + n) log(m + n))
+  - Copying both arrays takes O(m + n).
+  - Sorting the combined array takes O((m + n) log(m + n)).
 
-1: class Solution { – declares the LeetCode solution class.
-2: public double findMedianSortedArrays(int[] nums1, int[] nums2) { – method signature returning the median as double.
-3-4: if (nums1.length > nums2.length){ return findMedianSortedArrays(nums2,nums1); } – ensures nums1 is the shorter array by swapping arguments recursively.
-5: int n = nums1.length; – length of the shorter array.
-6: int m = nums2.length; – length of the longer array.
-7: int low = 0; – lower bound of binary search on nums1.
-8: int high = n; – upper bound (inclusive).
-9: int half = (n + m + 1)/2; – number of elements that must appear in the left partitions combined.
-10: while (low <= high){ – binary‑search loop.
-11: int i = (low + high)/2; – candidate partition index in nums1.
-12: int j = half - i; – corresponding partition index in nums2.
-13: int left1 = (i == 0) ? Integer.MIN_VALUE : nums1[i - 1]; – max element on the left side of nums1 partition or -∞.
-14: int right1 = (i == n) ? Integer.MAX_VALUE : nums1[i]; – min element on the right side of nums1 partition or +∞.
-15: int left2 = (j == 0) ? Integer.MIN_VALUE : nums2[j - 1]; – analogous for nums2 left side.
-16: int right2 = (j == m) ? Integer.MAX_VALUE : nums2[j]; – analogous for nums2 right side.
-17-22: if ((left1 <= right2) && (left2 <= right1)) { … } – checks whether the current partition is valid. If valid, computes median: odd total → max(left1,left2); even total → average of max(left side) and min(right side).
-23-25: else if (left1 > right2){ high = i - 1; } – left side of nums1 is too large, move partition left.
-26-28: else{ low = i + 1; } – left side of nums1 is too small, move partition right.
-29: } – end of while loop.
-30: return 0.0; – fallback (theoretically unreachable because a valid partition always exists).
-31: } – end of method.
-32: } – end of class.
+- **Auxiliary Space Complexity:** O(m + n)
+  - The temporary array stores all elements.
+  - Sorting may also require additional implementation-dependent space.
 
-### Dry Run
+## 5. Java Code Explanation
 
-Example: nums1 = [1,3] (n=2), nums2 = [2] (m=1). Since nums1 is longer, the method swaps the arrays, so now nums1 = [2] (n=1), nums2 = [1,3] (m=2).
-half = (1+2+1)/2 = 2.
-Iteration 1: low=0, high=1 → i=(0+1)/2=0, j=2-0=2.
-left1 = Integer.MIN_VALUE, right1 = nums1[0]=2.
-left2 = nums2[1]=3 (since j=2, j-1=1), right2 = Integer.MAX_VALUE (j==m).
-Check: left1 <= right2 (true) and left2 <= right1 (3 <= 2) false.
-Since left2 > right1, else branch executes → low = i+1 = 1.
-Iteration 2: low=1, high=1 → i=1, j=2-1=1.
-left1 = nums1[0]=2, right1 = Integer.MAX_VALUE.
-left2 = nums2[0]=1, right2 = nums2[1]=3.
-Now left1 <= right2 (2 <= 3) true and left2 <= right1 (1 <= INF) true → valid partition.
-Total length = 3 (odd) → median = max(left1,left2) = max(2,1) = 2.0.
-The method returns 2.0, which matches the expected median.
+- **Import:** `java.util.Arrays` provides the sorting method.
+- **Method Signature:** Defines the required LeetCode method returning a `double`.
+- **Array Lengths:** Stores the sizes of both input arrays.
+- **Temporary Array:** Creates an array with enough space for all elements.
+- **First Loop:** Copies elements from `nums1`.
+- **Second Loop:** Copies elements from `nums2` after the first array.
+- **Sorting:** `Arrays.sort(result)` arranges all elements in ascending order.
+- **Median Calculation:**
+  - Odd length: Returns the middle element.
+  - Even length: Calculates the average of the two middle elements.
+- **Return:** Returns the calculated median.
 
-### Expected Output
+## 6. Dry Run
 
+**Input:**
+
+```text
+nums1 = [1,3]
+nums2 = [2]
+```
+
+**Step 1: Initialize**
+
+```text
+n = 2
+m = 1
+
+result = [0,0,0]
+```
+
+**Step 2: Copy nums1**
+
+```text
+result = [1,3,0]
+```
+
+**Step 3: Copy nums2**
+
+```text
+result = [1,3,2]
+```
+
+**Step 4: Sort the array**
+
+```text
+result = [1,2,3]
+```
+
+**Step 5: Calculate median**
+
+```text
+Total length = 3
+
+Length is odd.
+
+Median = result[3 / 2]
+       = result[1]
+       = 2
+```
+
+**Final Output:**
+
+```text
 2.0
+```
 
-### Observations and Edge Cases
+## 7. Expected Output
 
-• The algorithm works even when one array is empty because the sentinel values handle the missing side.
-• Swapping ensures the binary search runs on the smaller array, guaranteeing O(log(min(m,n))) time.
-• Using Integer.MIN_VALUE / Integer.MAX_VALUE as -∞ and +∞ works because input values are bounded by ±10⁶, far from the sentinel extremes.
-• The final return 0.0 is unreachable; a valid partition always exists due to the problem constraints.
+```text
+2.0
+```
 
-### Key Concepts Learned
+## 8. Important Observations and Edge Cases
 
-Binary search, partitioning technique for median, handling edge boundaries with sentinel values, O(log n) search on sorted arrays, careful management of odd/even total length.
+- Works when either input array is empty.
+- Handles both odd and even combined array lengths.
+- Uses an additional array to store all elements.
+- Does not satisfy the problem's required logarithmic runtime complexity.
+- Sorting makes this approach less efficient than binary-search partitioning.
+
+## 9. Key Concepts Learned
+
+- Combining two arrays.
+- Using Java's `Arrays.sort()`.
+- Finding the median of an array.
+- Handling odd and even array lengths.
+- Understanding time and auxiliary space complexity.
+
+---
+
+# Approach 2: Binary Search Partition
+
+**Java Solution File:** `BinarySearch.java`
+
+## 1. Approach Explanation
+
+This is the optimal approach using binary search and partitioning.
+
+Instead of merging or sorting the arrays, the algorithm divides both arrays into left and right partitions.
+
+The goal is to find a partition where:
+
+- The left partition contains half of the combined elements.
+- Every element on the left is less than or equal to every element on the right.
+
+Binary search is performed on the shorter array to achieve logarithmic time complexity.
+
+Once a valid partition is found, the median is calculated using the boundary elements.
+
+## 2. Algorithm Steps
+
+1. Check whether `nums1` is longer than `nums2`.
+2. If it is longer, swap the arrays using recursion.
+3. Initialize `low = 0` and `high = n`.
+4. Calculate the required left partition size:
+
+   `half = (n + m + 1) / 2`
+
+5. Perform binary search while `low <= high`.
+6. Calculate the partition positions:
+
+   - `i = (low + high) / 2`
+   - `j = half - i`
+
+7. Identify the four boundary elements:
+
+   - `left1`: Element immediately before the partition in `nums1`.
+   - `right1`: Element immediately after the partition in `nums1`.
+   - `left2`: Element immediately before the partition in `nums2`.
+   - `right2`: Element immediately after the partition in `nums2`.
+
+8. Use `Integer.MIN_VALUE` and `Integer.MAX_VALUE` when a partition reaches an array boundary.
+
+9. Check whether the partition is valid:
+
+   `left1 <= right2 && left2 <= right1`
+
+10. If the partition is valid:
+    - For an odd total length, return `max(left1, left2)`.
+    - For an even total length, return the average of `max(left1, left2)` and `min(right1, right2)`.
+
+11. If `left1 > right2`, move the partition in `nums1` to the left.
+
+12. Otherwise, move the partition in `nums1` to the right.
+
+13. Repeat until a valid partition is found.
+
+## 3. Data Structures Used
+
+- **int[] nums1:** Shorter sorted input array.
+- **int[] nums2:** Longer sorted input array.
+- **Integer.MIN_VALUE:** Represents negative infinity at a left boundary.
+- **Integer.MAX_VALUE:** Represents positive infinity at a right boundary.
+- **Primitive variables:** Store partition positions and boundary values.
+
+## 4. Complexity Analysis
+
+- **Time Complexity:** O(log(min(m, n)))
+  - Binary search operates on the shorter array.
+  - The search space is reduced by approximately half in each iteration.
+
+- **Auxiliary Space Complexity:** O(1)
+  - Only a constant number of variables are used.
+  - No additional array or collection is created.
+
+## 5. Java Code Explanation
+
+**Lines 1–2: Method Declaration**
+
+Defines the solution class and the method that returns the median as a `double`.
+
+**Lines 3–5: Ensure the Shorter Array**
+
+```java
+if (nums1.length > nums2.length){
+    return findMedianSortedArrays(nums2,nums1);
+}
+```
+
+If `nums1` is longer, the arrays are swapped through a recursive call.
+
+This ensures binary search always operates on the shorter array.
+
+**Lines 6–7: Array Lengths**
+
+```java
+int n = nums1.length;
+int m = nums2.length;
+```
+
+Stores the lengths of both arrays.
+
+**Lines 8–9: Binary Search Boundaries**
+
+```java
+int low = 0;
+int high = n;
+```
+
+Initializes the search range for the partition in `nums1`.
+
+**Line 10: Calculate Half**
+
+```java
+int half = (n + m + 1)/2;
+```
+
+Calculates how many elements must be present in the combined left partition.
+
+Adding `1` handles odd-sized combined arrays.
+
+**Lines 11–13: Find Partition Positions**
+
+```java
+int i = (low + high)/2;
+int j = half - i;
+```
+
+- `i` represents the partition position in `nums1`.
+- `j` represents the partition position in `nums2`.
+
+Together, they ensure the left partition contains the required number of elements.
+
+**Lines 14–17: Identify Boundary Elements**
+
+```java
+int left1 = (i == 0) ? Integer.MIN_VALUE : nums1[i - 1];
+int right1 = (i == n) ? Integer.MAX_VALUE : nums1[i];
+
+int left2 = (j == 0) ? Integer.MIN_VALUE : nums2[j - 1];
+int right2 = (j == m) ? Integer.MAX_VALUE : nums2[j];
+```
+
+These variables identify the elements immediately around the two partitions.
+
+Sentinel values handle cases where a partition is at the beginning or end of an array.
+
+**Lines 19–20: Validate Partition**
+
+```java
+if ((left1 <= right2) && (left2 <= right1))
+```
+
+Checks whether the largest elements on the left are less than or equal to the smallest elements on the right.
+
+**Lines 21–22: Odd Total Length**
+
+```java
+if ((n + m) % 2 == 1){
+    return Math.max(left1,left2);
+}
+```
+
+For an odd number of elements, the median is the largest element in the left partition.
+
+**Lines 23–25: Even Total Length**
+
+```java
+else{
+    return ((double) Math.max(left1,left2) + Math.min(right1,right2))/2.0;
+}
+```
+
+For an even number of elements, the median is the average of:
+
+- The largest element on the left.
+- The smallest element on the right.
+
+**Lines 27–29: Move Partition Left**
+
+```java
+else if (left1 > right2){
+    high = i - 1;
+}
+```
+
+The partition in `nums1` is too far right, so reduce the search range.
+
+**Lines 30–32: Move Partition Right**
+
+```java
+else{
+    low = i + 1;
+}
+```
+
+The partition in `nums1` is too far left, so increase the search range.
+
+**Final Lines: Fallback Return**
+
+```java
+return 0.0;
+```
+
+This is theoretically unreachable for valid problem inputs because a valid partition always exists.
+
+## 6. Dry Run
+
+**Input:**
+
+```text
+nums1 = [1,3]
+nums2 = [2]
+```
+
+### Step 1: Ensure the shorter array
+
+Initially:
+
+```text
+nums1 = [1,3]
+nums2 = [2]
+```
+
+Since `nums1` is longer, the arrays are swapped.
+
+After swapping:
+
+```text
+nums1 = [2]
+nums2 = [1,3]
+
+n = 1
+m = 2
+```
+
+### Step 2: Initialize binary search
+
+```text
+low = 0
+high = 1
+
+half = (1 + 2 + 1) / 2
+     = 2
+```
+
+### Step 3: First iteration
+
+Calculate partition positions:
+
+```text
+i = (0 + 1) / 2 = 0
+j = 2 - 0 = 2
+```
+
+Partition:
+
+```text
+nums1 = [] | [2]
+nums2 = [1,3] | []
+```
+
+Boundary values:
+
+```text
+left1  = Integer.MIN_VALUE
+right1 = 2
+
+left2  = 3
+right2 = Integer.MAX_VALUE
+```
+
+Check:
+
+```text
+left1 <= right2  → true
+left2 <= right1  → false
+```
+
+The partition is invalid because `3 > 2`.
+
+Move the partition in `nums1` to the right:
+
+```text
+low = i + 1
+    = 1
+```
+
+### Step 4: Second iteration
+
+Current search range:
+
+```text
+low = 1
+high = 1
+```
+
+Calculate partition positions:
+
+```text
+i = (1 + 1) / 2 = 1
+j = 2 - 1 = 1
+```
+
+Partition:
+
+```text
+nums1 = [2] | []
+nums2 = [1] | [3]
+```
+
+Boundary values:
+
+```text
+left1  = 2
+right1 = Integer.MAX_VALUE
+
+left2  = 1
+right2 = 3
+```
+
+Check:
+
+```text
+left1 <= right2  → 2 <= 3          → true
+left2 <= right1  → 1 <= MAX_VALUE  → true
+```
+
+Both conditions are true.
+
+**Valid partition found!**
+
+### Step 5: Calculate median
+
+```text
+Total length = 1 + 2 = 3
+
+3 is odd.
+
+Median = max(left1, left2)
+       = max(2, 1)
+       = 2
+```
+
+**Final Output:**
+
+```text
+2.0
+```
+
+## 7. Expected Output
+
+```text
+2.0
+```
+
+## 8. Important Observations and Edge Cases
+
+- Binary search is always performed on the shorter array.
+- Works when either input array is empty.
+- Sentinel values handle partitions at array boundaries.
+- The `+1` in the half calculation handles odd-sized arrays.
+- The algorithm supports both odd and even combined lengths.
+- The fallback `return 0.0` is theoretically unreachable for valid inputs.
+- The solution achieves logarithmic time complexity without merging or sorting the arrays.
+
+## 9. Key Concepts Learned
+
+- Binary search on sorted arrays.
+- Partition-based problem solving.
+- Finding a median without merging arrays.
+- Handling array boundaries using sentinel values.
+- Understanding odd and even partition sizes.
+- Recursive swapping of input arrays.
+- Achieving O(log(min(m, n))) time complexity.
+
+---
+
+# Approach Comparison
+
+| Feature | Sorting | Binary Search Partition |
+|---|---|---|
+| Technique | Sorting | Binary Search |
+| Time Complexity | O((m+n) log(m+n)) | O(log(min(m,n))) |
+| Auxiliary Space | O(m+n) | O(1) |
+| Additional Array | Yes | No |
+| Meets Required Complexity | No | Yes |
+| Optimal | No | Yes |
+
+## Conclusion
+
+The sorting approach is straightforward and useful for understanding median calculation, but it does not satisfy the problem's required logarithmic runtime complexity.
+
+The binary search partition approach is the optimal solution because it searches only the shorter array and calculates the median without creating a merged array.
+
+**Best Approach:** Binary Search Partition
